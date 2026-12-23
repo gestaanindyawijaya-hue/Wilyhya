@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PitchLegacy | Toko Jersey & Koleksi Sepak Bola</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --accent: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--bg-dark);
+            color: #fff;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(185, 28, 28, 0.78)),
+                        url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #e2e8f0;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fff;
+            margin-left: 0.75rem;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--bg-dark);
+        }
+
+        /* Collections Section */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--bg-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+        }
+
+        .card-banner {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .banner-cr7 {
+            background: linear-gradient(135deg, #111827, #b91c1c);
+        }
+
+        .banner-bayern {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+        }
+
+        .banner-england {
+            background: linear-gradient(135deg, #1e3a8a, #e2e8f0);
+            color: #0f172a;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-body h3 {
+            margin-bottom: 0.5rem;
+            color: var(--bg-dark);
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #e2e8f0;
+            padding: 4rem 5%;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 0.5rem;
+            color: var(--bg-dark);
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">PITCH<span>LEGACY</span></a>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#koleksi">Koleksi</a></li>
+                <li><a href="#keunggulan">Keunggulan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <h1>Koleksi Jersey & Apparel Sepak Bola Terbaik</h1>
+            <p>Temukan jersey eksklusif, edisi klasik, dan perlengkapan latihan terinspirasi dari legenda dunia seperti Cristiano Ronaldo, Bayern Munich, dan Timnas Inggris.</p>
+            <div>
+                <a href="#koleksi" class="btn">Jelajahi Koleksi</a>
+                <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="koleksi" class="section">
+        <div class="section-title">
+            <h2>Koleksi Unggulan</h2>
+            <p>Pilihan terbaik untuk penggemar sejati di dalam maupun luar lapangan.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-banner banner-cr7">CR7 EDITION</div>
+                <div class="card-body">
+                    <div>
+                        <h3>Cristiano Ronaldo Collection</h3>
+                        <p>Jersey edisi ikonik dan apparel latihan yang mencerminkan determinasi serta sejarah Sang Legenda.</p>
+                    </div>
+                    <a href="#" class="card-link">Lihat Produk →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-banner banner-bayern">FC BAYERN</div>
+                <div class="card-body">
+                    <div>
+                        <h3>Bayern Munich Series</h3>
+                        <p>Tunjukkan semangat raksasa Bavaria dengan jersey kandang, tandang, dan jaket anthem terbaru.</p>
+                    </div>
+                    <a href="#" class="card-link">Lihat Produk →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-banner banner-england">THREE LIONS</div>
+                <div class="card-body">
+                    <div>
+                        <h3>England National Team</h3>
+                        <p>Desain klasik dan modern khas Timnas Inggris yang siap menemani hari pertandingan Anda.</p>
+                    </div>
+                    <a href="#" class="card-link">Lihat Produk →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="keunggulan" class="features">
+        <div class="section" style="padding-top: 0; padding-bottom: 0;">
+            <div class="section-title">
+                <h2>Mengapa Memilih Kami?</h2>
+            </div>
+            <div class="grid">
+                <div class="feature-item">
+                    <h3>Kualitas Premium</h3>
+                    <p>Material nyaman, ringan, dan menyerap keringat untuk aktivitas harian maupun olahraga.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Pengiriman Cepat</h3>
+                    <p>Pesanan diproses dengan aman dan dikirim tepat waktu ke seluruh Indonesia.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Garansi Kepuasan</h3>
+                    <p>Kemudahan tukar ukuran dan layanan pelanggan yang responsif siap membantu Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <p>&copy; 2026 PitchLegacy Store. Semua hak dilindungi.</p>
+    </footer>
+
+</body>
+</html>
